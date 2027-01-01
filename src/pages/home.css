@@ -1,0 +1,57 @@
+.hm{max-width:480px;margin:0 auto;padding-bottom:112px}
+.hm button{cursor:pointer}
+.hm-head{background:linear-gradient(150deg,#d71338,#8c0a24);color:#fff;text-align:center;padding:12px 14px 16px;border-radius:0 0 32px 32px;box-shadow:0 10px 22px #8c0a2444;width:100%;height:315px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden}
+.hm-top{display:flex;justify-content:space-between;width:100%;align-items:center}
+.hm-top button,.hm-owner{display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;border:1px solid #fff5;background:#fff2;font-size:12.5px;font-weight:700;line-height:1.2}
+.hm-logo{width:86px;height:86px;margin:0 auto;border-radius:50%;background:#fff;border:4px solid #fff6;background-clip:padding-box;display:grid;place-items:center;flex:none}
+.hm i{display:grid;place-items:center;border-radius:0 50% 50% 50%;transform:rotate(45deg);font-style:normal;flex:none}
+.hm i span{transform:rotate(-45deg);font-weight:700}
+.hm-logo i{width:46px;height:46px;margin-top:10px;background:#b30f2e}
+.hm-logo span{font-size:7.5px;line-height:1.15;text-align:center}
+.hm-logo b{display:block;color:#ffd84d;font-size:9px}
+.hm-head h1{font-size:28px;font-weight:700;line-height:1.15;margin:0}
+.hm-head p{font-size:13px;line-height:1.3;margin:0;opacity:.95}
+.hm-count{display:flex;width:fit-content;margin:0 auto;gap:7px;align-items:center;padding:6px 18px;border-radius:99px;background:#0004;border:1px solid #fff3;font-size:14px;font-weight:700;line-height:1.2}
+.hm-count b{color:#ffd84d}
+.hm-owner{margin:0 auto;width:fit-content;justify-content:center;font-size:12px;padding:5px 14px}
+.hm-ad{margin:14px;height:130px;border-radius:18px;border:2px dashed #e5a3ae;background:#fff;display:grid;place-items:center;color:#b76775;font-weight:700;overflow:hidden}
+.hm-ad img{width:100%;height:100%;object-fit:cover}
+.hm-tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 14px;padding:4px;background:#fff;border-radius:16px;box-shadow:0 2px 8px #0001}
+.hm-tabs button{padding:10px;border-radius:12px;font-weight:700;color:#64748b}
+.hm-tabs button:nth-of-type(1){height:36px;padding-left:10px;padding-top:7px;padding-bottom:7px}
+.hm-tabs button:nth-of-type(2){height:36px;padding-top:7px;padding-bottom:7px}
+.hm-tabs .on{background:#c20f30;color:#fff}
+.hm-search{display:flex;gap:8px;margin:12px 14px}
+.hm-search label{flex:1;display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;background:#fff;border:2px solid #d94a60;border-radius:99px;color:#c20f30}
+.hm-search input{width:100%;outline:0;color:#0f172a;background:transparent}
+.hm-search>button{width:52px;border-radius:50%;background:#c20f30;color:#fff;display:grid;place-items:center}
+.hm-filter{display:block;width:calc(100% - 28px);margin:0 14px 12px;padding:12px;border-radius:14px;background:#fff;border:1px solid #e2e8f0}
+.hm-groups{display:flex;gap:12px;overflow-x:auto;padding:4px 14px 14px}
+.hm-groups button{display:flex;flex-direction:column;align-items:center;flex:none;width:52px}
+.hm-groups small{position:relative;z-index:1;min-width:28px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid #e11d48;color:#c20f30;font-weight:700}
+.hm-groups i{width:44px;height:44px;margin-top:8px;background:#fff;border:2px solid #f19aa8;color:#9f1230;font-size:13px}
+.hm-groups .on i,.hm-drop{background:linear-gradient(135deg,#ef2b47,#a50d28);color:#fff;border-color:#a50d28}
+.hm-card{display:flex;align-items:center;gap:14px;margin:0 14px 12px;padding:16px 12px;background:#fff;border-radius:22px;border-left:6px solid #10b981;box-shadow:0 4px 14px #0f172a12}
+.hm-card.off{border-left-color:#f59e0b}
+.hm-card.req{border-left-color:#c20f30}
+.hm-drop{width:46px;height:46px;margin-top:8px}
+.hm-info{flex:1;min-width:0;font-size:13px;color:#64748b}
+.hm-info h3{font-size:17px;font-weight:700;color:#0f172a}
+.hm-info p{display:flex;gap:6px;align-items:center;margin-top:3px}
+.hm-info .st{color:#047857;font-weight:700}
+.off .st{color:#b45309}
+.hm-add{position:relative;display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #34d399;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:700;font-size:12px}
+.hm-add input{position:absolute;inset:0;opacity:0;width:100%}
+.hm-call{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;flex:none;border-radius:18px;background:linear-gradient(135deg,#10b981,#047857);color:#fff;font-size:13px;font-weight:700}
+.hm-empty{text-align:center;padding:20px;color:#64748b}
+
+/* blood group drops */
+.hm-groups{display:flex;gap:2px;padding:8px 8px 14px;overflow:visible}
+.hm-groups button{flex:1;width:auto;min-width:0;display:flex;flex-direction:column;align-items:center}
+.hm-groups small{position:relative;z-index:1;min-width:24px;height:19px;line-height:17px;padding:0 4px;font-size:11px;border:1px solid #e11d48;border-radius:99px;background:#fff;color:#c20f30}
+.hm-groups i{width:100%;max-width:44px;height:54px;margin-top:-5px;transform:none;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2052%27%3E%3Cpath%20d%3D%27M20%202C25%2012%2037%2022%2037%2033a17%2017%200%200%201-34%200C3%2022%2015%2012%2020%202z%27%20fill%3D%27%23fff8f8%27%20stroke%3D%27%23fca5a5%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") center/contain no-repeat;color:#9f1230;font-size:12px}
+.hm-groups i span{transform:none;margin-top:12px}
+.hm-groups .on i{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2052%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23f0244a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238f0620%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M20%202C25%2012%2037%2022%2037%2033a17%2017%200%200%201-34%200C3%2022%2015%2012%2020%202z%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27%23a50d28%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;filter:drop-shadow(0 5px 6px #c20f3066)}
+.hm-groups .on small{background:#e11d48;color:#fff}
+.hm-groups .on{transform:translateY(-4px)}
+.hm-info h3{display:flex;align-items:center;gap:6px}

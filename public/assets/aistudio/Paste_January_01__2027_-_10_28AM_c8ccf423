@@ -1,0 +1,1733 @@
+# COMPLETE PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# BLOOD DONATION NETWORK
+## Full-Stack Mobile-First Blood Donation Platform for Bangladesh
+
+**Project Name:** Blood Donation Network  
+**Owner:** Ibrahim Khan Saleh  
+**Developed By:** Ibrahim Khan Saleh  
+**Target Country:** Bangladesh  
+**Primary Language:** Bengali (বাংলা)  
+**Secondary Language:** English  
+**Platform:** Responsive Website + Installable Progressive Web App (PWA)  
+**Backend:** Firebase  
+**Database:** Cloud Firestore  
+**Development Environment:** Google AI Studio  
+**Project Type:** Full-Stack Blood Donation Management and Community Platform
+
+---
+
+# 1. PROJECT OVERVIEW
+
+Build a complete, professional, modern, mobile-first blood donation website named "Blood Donation Network".
+
+The primary purpose of this platform is to connect blood donors with people who urgently need blood throughout Bangladesh.
+
+The platform must allow users to:
+
+- Register as blood donors.
+- Search for blood donors by blood group and location.
+- Request blood during emergencies.
+- Find donors within their own Area, Zone, Upazila, District, or Division.
+- Manage their donor profiles.
+- Share blood requests.
+- Participate in a community discussion platform.
+- Receive notifications about relevant blood requests.
+- View donation history.
+- Install the website on Android mobile devices directly through Google Chrome.
+
+The website must have a complete Firebase-powered backend.
+
+IMPORTANT:
+This must be a real, fully functional application, not a static UI prototype.
+
+Every button, form, navigation item, search filter, authentication feature, dashboard, and administrative action must work correctly.
+
+Do not use dummy data as production data. Do not create fake donor accounts or fake statistics.
+
+Use Firebase for actual data storage, authentication, real-time updates, and backend operations.
+
+---
+
+# 2. DESIGN REFERENCE
+
+Use the following website as the primary functional and visual reference:
+
+https://dskmblood.netlify.app/
+
+I have also provided two mobile screenshots of this reference website.
+
+Study the reference carefully and recreate its overall design philosophy, layout, visual hierarchy, and user experience while improving usability and functionality.
+
+The new website must have the same general visual feeling as the reference, but its branding and identity must be completely changed to Blood Donation Network.
+
+Important design elements to follow:
+
+1. Large red hero section.
+2. White circular logo area.
+3. Large bold website title.
+4. Bengali tagline underneath.
+5. Total donor counter.
+6. Developer credit.
+7. Community discussion section.
+8. White message cards with colorful left borders.
+9. Rounded buttons.
+10. Floating central plus button.
+11. Fixed bottom navigation.
+12. Clean white and light-grey backgrounds.
+13. Simple icons.
+14. Mobile-friendly spacing.
+15. Smooth and minimal interface.
+
+Do not create an unnecessarily complicated design.
+
+Avoid excessive gradients, glassmorphism, unnecessary animations, unusual shapes, and generic AI-generated dashboard aesthetics.
+
+The website should look like a professionally designed real-world blood donation platform.
+
+---
+
+# 3. BRAND IDENTITY
+
+Website Name:
+
+BLOOD DONATION NETWORK
+
+Bengali tagline:
+
+"আপনার একটি মহৎ দান, বাঁচাতে পারে একটি প্রাণ।"
+
+Alternative branding tagline:
+
+"রক্তের বন্ধনে, মানবতার পাশে।"
+
+Developer credit:
+
+DEVELOPED BY IBRAHIM KHAN SALEH
+
+The developer credit should appear in the homepage hero section and website footer.
+
+## Color Palette
+
+Use a consistent red, white, and light-grey design system.
+
+Primary Red: #D90429
+
+Dark Red: #B00020
+
+Light Red: #FCE8EC
+
+White: #FFFFFF
+
+Background: #F7F8FA
+
+Primary Text: #242424
+
+Secondary Text: #737373
+
+Success Green: #16A36A
+
+Warning Orange: #F59E0B
+
+Info Blue: #3B82F6
+
+Use red as the main brand color.
+
+Use green for successful states and available status.
+
+Use orange for warnings.
+
+Use subtle colors for different community message cards.
+
+Typography:
+
+Use a professional Bengali-compatible font such as Hind Siliguri or Noto Sans Bengali.
+
+English typography should be clean and modern.
+
+Ensure proper Bengali text rendering across all mobile devices.
+
+---
+
+# 4. MOBILE-FIRST RESPONSIVE DESIGN
+
+This project is primarily intended for mobile users.
+
+Design mobile screens first, then adapt them to tablets and desktop computers.
+
+Mobile requirements:
+
+- Full-width mobile layout.
+- No horizontal scrolling.
+- Comfortable touch targets.
+- Large and readable Bengali text.
+- Responsive forms.
+- Sticky bottom navigation.
+- Floating central action button.
+- Smooth page transitions.
+- Proper loading indicators.
+- Proper empty states.
+- Error messages.
+- Success messages.
+- Accessible buttons and labels.
+- Consistent spacing.
+- Fast loading on mobile internet connections.
+
+Desktop should use the same visual identity with a suitable responsive layout.
+
+Do not simply stretch the mobile interface across desktop screens.
+
+---
+
+# 5. MAIN NAVIGATION
+
+Create a fixed bottom navigation bar similar to the reference website.
+
+Navigation items:
+
+1. Home — হোম
+2. Community — মতামত
+3. Add Button — যোগ করুন
+4. App — অ্যাপ
+5. Login/Profile — লগইন
+
+The central Add button must be larger than the other navigation icons.
+
+It should be a floating circular red button with a white plus icon.
+
+When clicked, open an action menu with:
+
+- Become a Donor — রক্তদাতা হোন
+- Request Blood — রক্তের আবেদন
+- Create Community Post — মতামত দিন
+
+Navigation behavior:
+
+- Home opens the homepage.
+- Community opens the discussion feed.
+- Add opens the action menu.
+- App opens the installation instructions.
+- Login opens authentication.
+- If a user is already logged in, the Login item should become Profile.
+
+The navigation must work on all mobile pages.
+
+On desktop, provide a clean responsive navigation layout.
+
+---
+
+# 6. HOMEPAGE
+
+Create a visually attractive homepage.
+
+## 6.1 Hero Section
+
+The hero section should contain:
+
+- Blood Donation Network logo.
+- Website title.
+- Bengali tagline.
+- Total registered donor count.
+- Developer credit.
+- Become a Donor button.
+- Find Blood button.
+- Emergency Helpline button.
+
+Use a large red background with rounded bottom corners.
+
+Place the logo inside a white circular container.
+
+Make the donor counter dynamic.
+
+The donor count must come from Firebase and update automatically when new donor registrations are approved according to the selected counting policy.
+
+Do not hardcode the donor count.
+
+## 6.2 Blood Group Statistics
+
+Display all eight blood groups.
+
+A+, A-, B+, B-, O+, O-, AB+, AB-.
+
+Each blood group should display its current donor count.
+
+Clicking a blood group should open the donor search page with that blood group already selected.
+
+Counts must be calculated from actual donor records using efficient Firestore queries or secure maintained counters.
+
+## 6.3 Quick Search
+
+Create a prominent blood donor search section.
+
+Users should be able to select:
+
+- Blood Group.
+- Division.
+- District.
+- Upazila.
+- Area/Zone.
+
+Add a Search Donors button.
+
+## 6.4 Emergency Requests
+
+Display recent active blood requests.
+
+Each card should show:
+
+- Blood group.
+- Hospital name.
+- Location.
+- Required date.
+- Required units.
+- Emergency priority.
+- Request status.
+
+Add a View All Requests button.
+
+## 6.5 Recently Registered Donors
+
+Show recently registered and approved donors.
+
+Display:
+
+- Donor name.
+- Blood group.
+- Area.
+- Upazila.
+- District.
+- Availability.
+
+## 6.6 Other Homepage Sections
+
+Include:
+
+- Community discussion preview.
+- How to donate blood.
+- Why blood donation matters.
+- Donation eligibility information.
+- Emergency helpline.
+- About the platform.
+- Footer.
+
+---
+
+# 7. BANGLADESH DIVISION, DISTRICT, UPAZILA AND AREA/ZONE SYSTEM
+
+THIS IS ONE OF THE MOST IMPORTANT FEATURES OF THE PROJECT.
+
+Create a complete hierarchical location management system for Bangladesh.
+
+Location hierarchy:
+
+Bangladesh
+→ Division
+→ District
+→ Upazila
+→ Area/Zone
+
+Preload the official eight divisions and all 64 districts using verified Bangladesh administrative data.
+
+Include the correct district-to-division relationships.
+
+Upazila data should also be preloaded using reliable administrative data.
+
+Areas and Zones should be manageable by the administrator.
+
+Do not invent administrative location records.
+
+## 7.1 Bangladesh Divisions
+
+Preload these eight divisions:
+
+1. ঢাকা বিভাগ
+2. চট্টগ্রাম বিভাগ
+3. রাজশাহী বিভাগ
+4. খুলনা বিভাগ
+5. বরিশাল বিভাগ
+6. সিলেট বিভাগ
+7. রংপুর বিভাগ
+8. ময়মনসিংহ বিভাগ
+
+## 7.2 Dynamic Location Selection
+
+When registering as a donor:
+
+Step 1: Select Division.
+
+Step 2: Select District.
+
+Step 3: Select Upazila.
+
+Step 4: Select Area/Zone.
+
+The dropdowns must be dependent.
+
+When a user selects Dhaka Division, only districts belonging to Dhaka Division should appear.
+
+When a district is selected, only its relevant Upazilas should appear.
+
+When an Upazila is selected, show the Areas/Zones belonging to that Upazila.
+
+When a parent location changes, clear all dependent child selections.
+
+## 7.3 Area/Zone Management
+
+Areas and Zones are custom local subdivisions managed by administrators.
+
+Example:
+
+Division: ঢাকা
+
+District: ঢাকা
+
+Upazila: সাভার
+
+Area/Zone examples:
+
+- আশুলিয়া
+- নবীনগর
+- বাইপাইল
+- হেমায়েতপুর
+- সাভার সদর
+
+These are examples, not a complete official administrative list.
+
+Admin should be able to:
+
+- Add Areas.
+- Edit Areas.
+- Delete or deactivate Areas.
+- Create Zones.
+- Assign Areas to Upazilas.
+- Search Areas.
+- Prevent duplicate entries.
+- Bulk import locations.
+- Manage location hierarchy.
+
+Location management must be accessible from the admin dashboard.
+
+## 7.4 Location-Based Search
+
+Users should be able to search:
+
+- Same Area/Zone.
+- Same Upazila.
+- Same District.
+- Same Division.
+- Entire Bangladesh.
+
+Search should be hierarchical and efficient.
+
+Add an option for nearby donor discovery using device location permission, but do not require location permission to use the platform.
+
+---
+
+# 8. DONOR REGISTRATION
+
+Create a complete donor registration system.
+
+Registration form fields:
+
+1. Full Name — Required.
+2. Mobile Number — Required.
+3. Blood Group — Required.
+4. Division — Required.
+5. District — Required.
+6. Upazila — Required.
+7. Area/Zone — Required.
+8. Detailed Address — Optional.
+9. WhatsApp Number — Optional.
+10. Profile Photo — Optional.
+11. Last Blood Donation Date — Optional.
+12. Availability — Required.
+
+Blood groups:
+
+A+, A-, B+, B-, O+, O-, AB+, AB-.
+
+Availability options:
+
+- Available — রক্ত দিতে আগ্রহী
+- Temporarily Unavailable — সাময়িকভাবে অনুপলব্ধ
+
+Registration functionality:
+
+- Validate all required fields.
+- Verify phone number using Firebase Authentication OTP.
+- Prevent duplicate active donor profiles for the same user.
+- Save information in Firestore.
+- Upload profile photo to Firebase Storage.
+- Show registration success message.
+- Allow users to edit information.
+- Allow donors to deactivate their profiles.
+- Allow donors to update availability.
+- Allow donors to update their last donation date.
+
+Do not require users to enter their last donation date if they have never donated.
+
+Create a clear registration confirmation page.
+
+---
+
+# 9. FIND BLOOD DONORS
+
+Create a dedicated donor search page.
+
+Search filters:
+
+- Blood Group.
+- Division.
+- District.
+- Upazila.
+- Area/Zone.
+- Availability.
+- Donor Name.
+
+Search results should come from Firestore.
+
+Each donor card should show:
+
+- Profile photo or default avatar.
+- Donor name.
+- Blood group badge.
+- Location.
+- Availability status.
+- Last donation date, if provided.
+- Last profile update.
+- View Profile button.
+- Call button.
+- WhatsApp button.
+
+Add sorting options:
+
+- Recently active.
+- Recently registered.
+- Location relevance.
+
+Add pagination or infinite scrolling.
+
+Display a friendly message when no donor matches the search.
+
+Add a Clear Filters button.
+
+## 9.1 Donor Profile Page
+
+Show:
+
+- Full name.
+- Profile photo.
+- Blood group.
+- Division.
+- District.
+- Upazila.
+- Area/Zone.
+- Availability.
+- Last donation date, if available.
+- Donation history, subject to privacy settings.
+- Contact options.
+
+Protect personal information.
+
+Do not expose every donor's phone number publicly in bulk.
+
+Donors must be able to control their contact visibility.
+
+Only reveal contact details through an intentional contact action according to the donor's privacy preferences.
+
+---
+
+# 10. BLOOD REQUEST SYSTEM
+
+Create a complete blood request management system.
+
+A registered user should be able to submit a blood request.
+
+Request form fields:
+
+1. Patient Name or Identifier.
+2. Blood Group Required.
+3. Number of Blood Bags/Units.
+4. Hospital Name.
+5. Hospital Address.
+6. Division.
+7. District.
+8. Upazila.
+9. Area/Zone.
+10. Required Date.
+11. Required Time.
+12. Contact Person Name.
+13. Contact Number.
+14. Additional Details.
+15. Emergency Priority.
+
+Priority levels:
+
+- Critical — অত্যন্ত জরুরি.
+- High — জরুরি.
+- Normal — সাধারণ.
+
+Request statuses:
+
+- Pending.
+- Verified.
+- Active.
+- Donor Found.
+- Fulfilled.
+- Cancelled.
+- Expired.
+
+Features:
+
+- Submit request.
+- Edit request where permitted.
+- Cancel request.
+- Share request.
+- Copy request details.
+- Contact requester.
+- View request details.
+- Report suspicious requests.
+- Mark request fulfilled.
+- Admin approval and moderation.
+- Automatically expire outdated requests.
+
+Create an attractive blood request card design.
+
+Emergency requests should be visually distinguishable without making the whole interface visually overwhelming.
+
+## 10.1 Donor Matching
+
+Create a donor matching system.
+
+When a request is submitted, prioritize matching donors in this order:
+
+1. Same Area/Zone.
+2. Same Upazila.
+3. Same District.
+4. Same Division.
+5. Other locations in Bangladesh.
+
+Filter by the requested blood group and donor availability.
+
+Only send notifications to donors who have opted in.
+
+The matching system should identify potential donors, not make medical compatibility decisions.
+
+Actual blood compatibility must always be confirmed by qualified medical personnel.
+
+---
+
+# 11. COMMUNITY DISCUSSION AND ASSISTANCE CHAT
+
+Create a community discussion section inspired by the reference website.
+
+Page title:
+
+মতামত ও সহায়তা চ্যাট
+
+Subtitle:
+
+লাইভ চ্যাট কমিউনিটি
+
+The section should have a clean message-feed design.
+
+## 11.1 Community Message Cards
+
+Each card should contain:
+
+- Message number or identifier.
+- User avatar.
+- User name.
+- User role label.
+- Message date and time.
+- Message content.
+- Copy button.
+- Reaction button.
+- Report button.
+
+Use colorful left borders:
+
+- Blue.
+- Purple.
+- Green.
+- Orange.
+- Pink.
+
+Keep the card backgrounds white.
+
+Use subtle borders and shadows.
+
+## 11.2 Community Features
+
+- Real-time message updates.
+- New message posting.
+- Message editing.
+- Message deletion by authorized users.
+- Reactions.
+- Message reporting.
+- Admin announcements.
+- Pinned messages.
+- Pagination.
+- Latest message indicator.
+- Spam protection.
+- Moderation.
+
+Create a message input area at the bottom.
+
+Add a red circular send button.
+
+The interface should resemble the supplied reference screenshot.
+
+## 11.3 Admin Announcements
+
+Admins should be able to publish important announcements.
+
+Announcements can include:
+
+- Emergency blood requirements.
+- Platform updates.
+- Donation campaigns.
+- Community guidelines.
+- Important notices.
+
+Pinned announcements should appear prominently.
+
+---
+
+# 12. USER AUTHENTICATION
+
+Use Firebase Authentication.
+
+Supported authentication methods:
+
+1. Phone number OTP.
+2. Email and password.
+3. Google sign-in, if configured.
+
+Create:
+
+- Login page.
+- Registration page.
+- Forgot password.
+- OTP verification.
+- Logout.
+- Authentication state management.
+
+Allow guests to:
+
+- Visit the homepage.
+- Search public donors.
+- View public blood requests.
+- Read community information.
+
+Require authentication for:
+
+- Donor registration.
+- Creating blood requests.
+- Posting community messages.
+- Managing profiles.
+- Donation history.
+
+Create role-based access control.
+
+User roles:
+
+1. Guest.
+2. Registered User.
+3. Donor.
+4. Moderator.
+5. Admin.
+6. Super Admin.
+
+Never allow users to assign themselves administrative roles.
+
+Admin roles must be assigned through secure server-side processes or Firebase custom claims.
+
+---
+
+# 13. USER DASHBOARD
+
+Create a personal dashboard for registered users.
+
+Dashboard sections:
+
+1. My Profile.
+2. My Donor Profile.
+3. My Blood Requests.
+4. My Donation History.
+5. My Community Posts.
+6. Notifications.
+7. Privacy Settings.
+8. Account Settings.
+9. Logout.
+
+Users should be able to:
+
+- Edit profile information.
+- Update contact details.
+- Update their location.
+- Update availability.
+- Add donation records.
+- View previous requests.
+- Track request status.
+- Manage notifications.
+- Delete or deactivate their account.
+
+Only allow users to access and modify their own information.
+
+---
+
+# 14. DONATION HISTORY
+
+Create a donation history management system.
+
+Donors should be able to add donation records.
+
+Fields:
+
+- Donation Date.
+- Hospital or Donation Center.
+- Location.
+- Additional Notes.
+- Verification Status.
+
+Display donation history chronologically.
+
+Allow admins to verify records where appropriate.
+
+Do not automatically label self-reported donation records as medically verified.
+
+Provide informational reminders regarding donation eligibility.
+
+Do not determine medical eligibility solely through a fixed date calculation.
+
+---
+
+# 15. NOTIFICATION SYSTEM
+
+Implement notifications using Firebase Cloud Messaging and Firebase Cloud Functions where appropriate.
+
+Notification types:
+
+- New matching blood request.
+- New emergency request.
+- Request status update.
+- Donor registration approval.
+- Admin announcement.
+- Account notification.
+
+Notification preferences:
+
+- Enable/disable push notifications.
+- Emergency request notifications.
+- Nearby donor requests.
+- General announcements.
+
+Users should be able to manage notification preferences.
+
+Respect notification permissions.
+
+Notifications must not be sent repeatedly or unnecessarily.
+
+Implement appropriate deduplication and delivery controls.
+
+---
+
+# 16. ADMIN DASHBOARD
+
+Create a complete and professional admin dashboard.
+
+The dashboard should be accessible only to authorized administrators.
+
+Admin dashboard design should follow the same branding.
+
+## 16.1 Dashboard Overview
+
+Display real-time statistics:
+
+- Total Users.
+- Total Donors.
+- Verified Donors.
+- Pending Donors.
+- Active Blood Requests.
+- Fulfilled Requests.
+- Community Messages.
+- Reports.
+- Recently Registered Donors.
+
+All statistics must come from Firebase.
+
+Add charts for:
+
+- Donor distribution by blood group.
+- Donor distribution by division.
+- Monthly donor registrations.
+- Blood requests by status.
+
+## 16.2 Donor Management
+
+Admin should be able to:
+
+- View all donors.
+- Search donors.
+- Filter donors.
+- Add donors.
+- Edit donor details.
+- Verify donor accounts.
+- Suspend donors.
+- Reactivate donors.
+- Delete donor profiles.
+- View donor history.
+- Export authorized donor information.
+
+## 16.3 Blood Request Management
+
+Admin should be able to:
+
+- View all requests.
+- Search requests.
+- Filter by blood group.
+- Filter by location.
+- Verify requests.
+- Update request status.
+- Cancel suspicious requests.
+- Delete fraudulent requests.
+- View request details.
+- View request history.
+
+## 16.4 User Management
+
+Admin should be able to:
+
+- View users.
+- Search users.
+- View account information.
+- Suspend accounts.
+- Reactivate accounts.
+- Manage moderator permissions.
+- Manage administrative roles through secure authorization.
+
+## 16.5 Community Management
+
+Admin should be able to:
+
+- View all messages.
+- Delete inappropriate messages.
+- Pin announcements.
+- Unpin announcements.
+- View reports.
+- Resolve reports.
+- Suspend users.
+- Manage community moderation.
+
+## 16.6 Location Management
+
+Admin should be able to manage:
+
+- Divisions.
+- Districts.
+- Upazilas.
+- Areas.
+- Zones.
+
+Operations:
+
+- Create.
+- Edit.
+- Deactivate.
+- Delete where safe.
+- Search.
+- Bulk import.
+
+Prevent deleting a location that is still referenced by active records without an appropriate migration or reassignment process.
+
+## 16.7 Website Settings
+
+Admin should be able to manage:
+
+- Website name.
+- Website logo.
+- Homepage tagline.
+- Developer credit.
+- Helpline number.
+- Contact email.
+- Social media links.
+- Footer information.
+- Website announcement.
+- Installation instructions.
+- Notification settings.
+
+---
+
+# 17. FIREBASE BACKEND ARCHITECTURE
+
+Use Firebase as the actual backend.
+
+Required Firebase services:
+
+1. Firebase Authentication.
+2. Cloud Firestore.
+3. Firebase Storage.
+4. Firebase Cloud Functions.
+5. Firebase Cloud Messaging.
+6. Firebase App Check.
+
+Firebase Hosting may be used for deployment.
+
+## 17.1 Firestore Database Structure
+
+Create a well-organized database.
+
+Suggested collections:
+
+users/
+  {userId}
+    fullName
+    phone
+    email
+    role
+    photoURL
+    accountStatus
+    createdAt
+    updatedAt
+
+donors/
+  {donorId}
+    userId
+    fullName
+    phone
+    bloodGroup
+    divisionId
+    districtId
+    upazilaId
+    areaId
+    address
+    lastDonationDate
+    availability
+    verified
+    contactVisibility
+    createdAt
+    updatedAt
+
+locations/
+  divisions/
+  districts/
+  upazilas/
+  areas/
+
+bloodRequests/
+  {requestId}
+    requesterId
+    patientName
+    bloodGroup
+    unitsRequired
+    hospitalName
+    hospitalAddress
+    divisionId
+    districtId
+    upazilaId
+    areaId
+    requiredDate
+    requiredTime
+    contactPhone
+    priority
+    status
+    createdAt
+    updatedAt
+
+donationHistory/
+  {donationId}
+    donorId
+    userId
+    donationDate
+    hospitalOrCenter
+    location
+    notes
+    verificationStatus
+    createdAt
+
+communityMessages/
+  {messageId}
+    userId
+    message
+    createdAt
+    updatedAt
+    reactions
+    pinned
+    moderationStatus
+
+notifications/
+  {notificationId}
+    userId
+    title
+    body
+    type
+    read
+    createdAt
+
+reports/
+  {reportId}
+    reporterId
+    targetId
+    targetType
+    reason
+    status
+    createdAt
+
+appSettings/
+  general
+  branding
+  contact
+  notifications
+
+adminLogs/
+  {logId}
+    adminId
+    action
+    targetType
+    targetId
+    timestamp
+
+Use appropriate Firestore document references, timestamps, indexes, and validation.
+
+You may improve this schema if a better normalized or scalable structure is necessary, but preserve all required functionality.
+
+## 17.2 Firebase Security
+
+Implement proper Firestore Security Rules.
+
+Requirements:
+
+- Public users can only access approved public information.
+- Authenticated users can manage their own permitted information.
+- Users cannot edit another user's profile.
+- Donors can manage their own donor availability and profile.
+- Admin permissions must be verified securely.
+- Only authorized administrators can manage locations and platform settings.
+- Community messages must have proper ownership checks.
+- Donation history must have access controls.
+- Private contact information must be protected.
+- Unauthorized users cannot modify account roles.
+- Storage uploads must have authentication, file type, and file size restrictions.
+- Validate data on both client and server.
+- Use App Check where appropriate.
+- Maintain administrative activity logs.
+
+Do not rely on hiding frontend buttons as a security mechanism.
+
+Do not expose service account credentials or private API keys in frontend code.
+
+Use environment variables and secure configuration practices.
+
+---
+
+# 18. PROGRESSIVE WEB APP (PWA)
+
+The website must be installable from Google Chrome on Android.
+
+This is a mandatory requirement.
+
+Build a complete Progressive Web App.
+
+Required files and features:
+
+- manifest.json or web app manifest.
+- Service worker.
+- Custom application icons.
+- 192x192 app icon.
+- 512x512 app icon.
+- Theme color.
+- Background color.
+- Standalone display mode.
+- Start URL.
+- HTTPS deployment.
+- Offline fallback page.
+- Cached static assets.
+- Install prompt.
+- Installation instructions.
+
+## 18.1 Install Button
+
+Create an attractive "Install App" button.
+
+Bengali label:
+
+অ্যাপ ইনস্টল করুন
+
+When a user visits the website in a supported browser:
+
+- Detect install availability.
+- Display the install button where appropriate.
+- Trigger the native installation prompt when available.
+- Update the interface after installation.
+
+Do not display the install prompt repeatedly after successful installation.
+
+## 18.2 App Page
+
+Create a dedicated App page accessible from bottom navigation.
+
+It should contain:
+
+- App icon.
+- Blood Donation Network title.
+- Short app description.
+- Install App button.
+- Android installation instructions.
+- iPhone installation instructions.
+- Share website button.
+
+The installed app should have a clean standalone experience.
+
+Ensure navigation, authentication, and data synchronization work in installed mode.
+
+## 18.3 Offline Functionality
+
+Provide:
+
+- Offline fallback page.
+- Cached application shell.
+- Basic access to previously cached public information where safe.
+
+Do not allow offline users to believe that an unsubmitted blood request or message was successfully saved.
+
+Display clear network status and synchronization feedback.
+
+Push notifications should be implemented according to browser and device support.
+
+---
+
+# 19. ADDITIONAL FEATURES
+
+Implement the following features where appropriate.
+
+## 19.1 WhatsApp Integration
+
+Add WhatsApp contact buttons.
+
+Use the correct international phone number format.
+
+Create a share-request action that generates a readable blood request message.
+
+Do not automatically send WhatsApp messages without user action.
+
+## 19.2 Copy Information
+
+Add copy buttons for:
+
+- Donor contact details where permitted.
+- Blood request information.
+- Community messages.
+- Important announcements.
+
+Display copy success feedback.
+
+## 19.3 QR Code
+
+Generate a QR code for the website homepage.
+
+Allow users to share the website.
+
+## 19.4 Emergency Helpline
+
+Add a prominent emergency helpline button.
+
+The phone number must be configurable through admin settings.
+
+Do not invent a helpline number.
+
+## 19.5 Search and Filtering
+
+Implement efficient filtering across:
+
+- Blood groups.
+- Locations.
+- Availability.
+- Request status.
+- Dates.
+
+Use Firestore indexes and pagination.
+
+## 19.6 User Reports
+
+Allow users to report:
+
+- Fake donors.
+- Fake blood requests.
+- Spam.
+- Inappropriate community messages.
+- Suspicious accounts.
+
+Admins should be able to review and resolve reports.
+
+## 19.7 Language System
+
+Support Bengali and English.
+
+Bengali should be the default language.
+
+Create a language switcher.
+
+All major interface labels, validation messages, buttons, notifications, and system messages should support both languages.
+
+---
+
+# 20. TECHNICAL STACK
+
+Use the following technologies.
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable components.
+- Lucide React icons.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions.
+- Firebase Cloud Messaging.
+
+PWA:
+- Web App Manifest.
+- Service Worker.
+- Installable application.
+- Offline fallback.
+
+Development:
+- Google AI Studio.
+- Git and GitHub for version control.
+
+Use a clean, maintainable, modular project architecture.
+
+Separate:
+
+- Components.
+- Pages.
+- Services.
+- Firebase configuration.
+- Hooks.
+- Utilities.
+- Types.
+- Context providers.
+- Admin functionality.
+- Authentication logic.
+
+Do not put the entire application into one giant component.
+
+Use TypeScript types for database models and application data.
+
+Use reusable form components.
+
+Use proper error handling.
+
+---
+
+# 21. PERFORMANCE REQUIREMENTS
+
+The application must perform well on lower-end Android devices and slower mobile internet connections.
+
+Requirements:
+
+- Fast initial page loading.
+- Lazy-loaded images.
+- Pagination.
+- Efficient Firestore queries.
+- Avoid unnecessary real-time listeners.
+- Unsubscribe from listeners when components unmount.
+- Minimize unnecessary re-renders.
+- Compress uploaded images.
+- Optimize icons and assets.
+- Use loading skeletons.
+- Handle network failures.
+- Prevent duplicate form submissions.
+- Avoid unnecessary database reads.
+- Use appropriate caching.
+
+---
+
+# 22. PRIVACY AND SAFETY
+
+Because this platform handles personal information and emergency blood requests, privacy and safety are essential.
+
+Requirements:
+
+1. Protect donor phone numbers.
+2. Provide donor-controlled contact visibility.
+3. Do not expose sensitive user information publicly.
+4. Require consent before publishing donor information.
+5. Allow account deactivation and deletion.
+6. Provide privacy policy.
+7. Provide terms and conditions.
+8. Provide community guidelines.
+9. Protect against spam and fake requests.
+10. Provide reporting and moderation.
+11. Do not claim that a donor is medically eligible based only on registration.
+12. Do not claim medical compatibility based only on a blood group match.
+13. Do not publish medical documents or sensitive information without proper authorization.
+14. Ensure secure administrative access.
+
+Create the following legal and information pages:
+
+- Privacy Policy.
+- Terms and Conditions.
+- Community Guidelines.
+- About Us.
+- Contact Us.
+
+---
+
+# 23. RECOMMENDED WEBSITE ROUTES
+
+Create the following routes:
+
+/  
+/donors  
+/donors/:id  
+/register-donor  
+/request-blood  
+/blood-requests  
+/blood-requests/:id  
+/community  
+/login  
+/register  
+/forgot-password  
+/dashboard  
+/dashboard/profile  
+/dashboard/donor  
+/dashboard/requests  
+/dashboard/donations  
+/notifications  
+/app  
+/about  
+/contact  
+/privacy-policy  
+/terms  
+/community-guidelines  
+
+Admin routes:
+
+/admin  
+/admin/donors  
+/admin/users  
+/admin/requests  
+/admin/community  
+/admin/reports  
+/admin/locations  
+/admin/announcements  
+/admin/settings  
+/admin/logs  
+
+Protect all private and admin routes appropriately.
+
+---
+
+# 24. USER EXPERIENCE REQUIREMENTS
+
+The website must be extremely easy to understand.
+
+Avoid confusing technical terminology.
+
+Use clear Bengali labels.
+
+Examples:
+
+Find Donors = রক্তদাতা খুঁজুন
+
+Become a Donor = রক্তদাতা হোন
+
+Request Blood = রক্তের আবেদন
+
+Community = মতামত ও সহায়তা
+
+Available = রক্ত দিতে আগ্রহী
+
+Unavailable = সাময়িকভাবে অনুপলব্ধ
+
+Install App = অ্যাপ ইনস্টল করুন
+
+My Profile = আমার প্রোফাইল
+
+Notifications = নোটিফিকেশন
+
+Every form must have:
+
+- Clear labels.
+- Required-field indicators.
+- Helpful validation.
+- Error messages.
+- Loading state.
+- Success confirmation.
+
+Avoid unnecessary steps.
+
+A person who urgently needs blood should be able to find relevant donor information quickly.
+
+---
+
+# 25. DEVELOPMENT IMPLEMENTATION PLAN
+
+Build the application in the following order.
+
+PHASE 1: DESIGN AND FOUNDATION
+
+- Establish branding.
+- Create responsive design system.
+- Build homepage.
+- Build navigation.
+- Create reusable components.
+- Build mobile layouts.
+
+PHASE 2: FIREBASE
+
+- Connect Firebase.
+- Configure authentication.
+- Configure Firestore.
+- Configure Storage.
+- Implement database services.
+- Implement Security Rules.
+
+PHASE 3: LOCATION SYSTEM
+
+- Import eight divisions.
+- Import 64 districts.
+- Import official Upazila data.
+- Build Area/Zone management.
+- Build dependent location dropdowns.
+
+PHASE 4: DONOR MANAGEMENT
+
+- Registration.
+- OTP verification.
+- Donor profile.
+- Donor search.
+- Search filters.
+- Availability management.
+- Donation history.
+
+PHASE 5: BLOOD REQUESTS
+
+- Request form.
+- Request listing.
+- Request details.
+- Donor matching.
+- Status management.
+- Notifications.
+
+PHASE 6: COMMUNITY
+
+- Community feed.
+- Message creation.
+- Real-time updates.
+- Reactions.
+- Copy functionality.
+- Reporting.
+- Admin moderation.
+
+PHASE 7: DASHBOARDS
+
+- User dashboard.
+- Admin dashboard.
+- Statistics.
+- Donor management.
+- Request management.
+- User management.
+- Location management.
+- Website settings.
+
+PHASE 8: PWA
+
+- App manifest.
+- Service worker.
+- App icons.
+- Install prompt.
+- Offline fallback.
+- Push notifications.
+- Installation instructions.
+
+PHASE 9: TESTING AND DEPLOYMENT
+
+- Test authentication.
+- Test database operations.
+- Test search filters.
+- Test donor registration.
+- Test blood requests.
+- Test community.
+- Test admin permissions.
+- Test PWA installation.
+- Test mobile responsiveness.
+- Test security rules.
+- Deploy production version.
+
+---
+
+# 26. ACCEPTANCE CRITERIA
+
+The project is complete only when all the following work correctly:
+
+[ ] Website branding says Blood Donation Network.
+
+[ ] Developer credit says Ibrahim Khan Saleh.
+
+[ ] The visual design follows the supplied reference.
+
+[ ] The website is mobile-first.
+
+[ ] All eight blood groups work.
+
+[ ] Donor registration works.
+
+[ ] Phone authentication works when configured.
+
+[ ] Donor profiles save to Firebase.
+
+[ ] All 64 districts are available.
+
+[ ] Upazila selection works.
+
+[ ] Area/Zone management works.
+
+[ ] Dependent location dropdowns work.
+
+[ ] Donor search works using actual Firebase data.
+
+[ ] Donor availability can be updated.
+
+[ ] Blood requests can be created.
+
+[ ] Blood requests can be managed.
+
+[ ] Donor matching works.
+
+[ ] Community posts work.
+
+[ ] Real-time message updates work.
+
+[ ] Copy functionality works.
+
+[ ] WhatsApp sharing works.
+
+[ ] Notifications work where supported.
+
+[ ] User dashboard works.
+
+[ ] Admin dashboard works.
+
+[ ] Admin permissions are secure.
+
+[ ] Location management works.
+
+[ ] Firebase Security Rules are implemented.
+
+[ ] PWA installation works in supported Chrome browsers.
+
+[ ] Offline fallback works.
+
+[ ] All navigation buttons work.
+
+[ ] All forms have validation.
+
+[ ] There are no broken routes.
+
+[ ] There are no nonfunctional placeholder buttons.
+
+[ ] Production data is stored in Firebase.
+
+[ ] The website works on Android, iOS, tablets, and desktops.
+
+---
+
+# 27. FINAL INSTRUCTIONS TO THE AI DEVELOPMENT AGENT
+
+You are acting as a senior full-stack developer, UI/UX designer, Firebase architect, and software engineer.
+
+Your responsibility is to build the complete Blood Donation Network platform according to this PRD.
+
+Follow these instructions strictly:
+
+1. First understand the complete project requirements.
+
+2. Study the provided reference website and screenshots.
+
+3. Recreate the visual style while implementing the new brand identity.
+
+4. Prioritize the mobile experience.
+
+5. Build the frontend and backend together.
+
+6. Use real Firebase integration.
+
+7. Implement the complete Bangladesh location hierarchy.
+
+8. Do not skip the Area/Zone management system.
+
+9. Build a complete administrator dashboard.
+
+10. Implement proper authentication and security.
+
+11. Implement the PWA installation functionality.
+
+12. Make every button and form functional.
+
+13. Do not create fake production data.
+
+14. Do not leave unfinished pages or placeholder sections.
+
+15. Do not implement only the homepage and call the project complete.
+
+16. Use modular, reusable, maintainable code.
+
+17. Fix errors before moving to the next major development phase.
+
+18. Ensure the application works correctly on real mobile devices.
+
+19. Provide clear Firebase setup instructions.
+
+20. If Firebase credentials or project configuration are missing, create the correct integration structure and clearly request the required configuration. Never fabricate credentials.
+
+21. If a feature requires a Firebase service that has not been enabled, explain the setup requirement and implement the integration correctly.
+
+22. Never expose secret credentials in client-side code.
+
+23. Create proper database indexes and security rules.
+
+24. Test actual CRUD operations.
+
+25. Ensure that the final result is production-oriented, not just a visual demonstration.
+
+IMPORTANT DEVELOPMENT WORKFLOW:
+
+Do not attempt to sacrifice backend functionality for visual appearance.
+
+Do not sacrifice the design quality for functionality.
+
+Both must be implemented properly.
+
+If the entire application cannot be completed in one generation, divide the work into logical development phases, preserve the existing code, and continue from the current implementation rather than rebuilding everything from scratch.
+
+At the end of each phase:
+
+- Explain what has been implemented.
+- List what is working.
+- Identify Firebase configuration still required.
+- Identify remaining development tasks.
+- Test the implemented features before proceeding.
+
+FINAL GOAL:
+
+Deliver a fully functional, professional, mobile-first, Firebase-powered blood donation platform for Bangladesh.
+
+The final product must be called:
+
+BLOOD DONATION NETWORK
+
+Developed by:
+
+IBRAHIM KHAN SALEH
+
+The platform should help people find blood donors, request blood, connect with the community, and save lives.
+
+**A BLOOD DONATION COMMUNITY FOR BANGLADESH.**
+
+"আপনার একটি মহৎ দান, বাঁচাতে পারে একটি প্রাণ।"

@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user account metadata and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["guest", "user", "donor", "moderator", "admin", "superadmin"] },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "fullName", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Donor": {
+      "title": "Donor",
+      "description": "Public blood donor profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "division": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "upazila": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 240 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "lastDonationDate": { "type": "string", "maxLength": 30 },
+        "availability": { "type": "string", "enum": ["available", "unavailable"] },
+        "verified": { "type": "boolean" },
+        "contactVisibility": { "type": "string", "enum": ["public", "request_only"] },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["userId", "fullName", "phone", "bloodGroup", "division", "district", "upazila", "area", "availability", "verified", "contactVisibility", "createdAt", "updatedAt"]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Emergency blood request listing",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "unitsRequired": { "type": "number" },
+        "hospitalName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "hospitalAddress": { "type": "string", "maxLength": 240 },
+        "division": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "upazila": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 100 },
+        "requiredDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "requiredTime": { "type": "string", "maxLength": 60 },
+        "contactPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "additionalDetails": { "type": "string", "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["critical", "high", "normal"] },
+        "status": { "type": "string", "enum": ["pending", "active", "donor_found", "fulfilled", "cancelled"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["requesterId", "requesterName", "patientName", "bloodGroup", "unitsRequired", "hospitalName", "division", "district", "upazila", "requiredDate", "contactPhone", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "CommunityMessage": {
+      "title": "CommunityMessage",
+      "description": "Community discussion and announcement message",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "userRole": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "number" },
+        "reactions": { "type": "object" },
+        "pinned": { "type": "boolean" },
+        "borderColor": { "type": "string", "maxLength": 30 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToName": { "type": "string", "maxLength": 120 },
+        "replyToText": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["userId", "userName", "message", "createdAt"]
+    },
+    "DonationSettings": {
+      "title": "DonationSettings",
+      "description": "Admin-managed voluntary donation payment methods and platform contact details",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "methods": { "type": "array", "maxItems": 10 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactAddress": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["enabled", "methods", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles isolated to owner or admin"
+    },
+    "/donors/{donorId}": {
+      "schema": { "$ref": "#/entities/Donor" },
+      "description": "Publicly searchable blood donor registrations"
+    },
+    "/bloodRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Emergency blood requests visible to donors and community"
+    },
+    "/communityMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CommunityMessage" },
+      "description": "Live community discussion messages, admin replies, and announcements"
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/DonationSettings" },
+      "description": "Publicly readable, admin-managed donation payment and contact settings"
+    }
+  }
+}

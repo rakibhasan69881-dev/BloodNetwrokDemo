@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+body { font-family: 'Hind Siliguri', sans-serif; background: #f6f8fb; }
+.hero { background: linear-gradient(160deg,#e0062f,#b80324); color:#fff; text-align:center; padding:14px 16px 24px; border-radius:0 0 32px 32px; box-shadow:0 10px 24px rgb(217 4 41/.3); }
+.pill { display:flex; align-items:center; gap:6px; padding:6px 14px; border-radius:99px; background:rgb(255 255 255/.18); border:1px solid rgb(255 255 255/.35); font-size:13px; font-weight:700; }
+.logo { width:112px; height:112px; margin:4px auto 14px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 8px 20px rgb(0 0 0/.25); }
+.drop { position:relative; width:66px; height:66px; margin-top:14px; background:#a80320; border-radius:0 50% 50% 50%; transform:rotate(45deg); }
+.drop span { position:absolute; inset:0; display:grid; place-content:center; transform:rotate(-45deg); font-size:9px; line-height:1.15; }
+.drop b { font-size:13px; }
+.count, .credit { display:flex; width:fit-content; margin:10px auto 0; align-items:center; gap:8px; border-radius:99px; background:rgb(0 0 0/.25); border:1px solid rgb(255 255 255/.3); padding:6px 18px; font-weight:700; }
+.credit { font-size:12px; margin-top:6px; }
+.cta { display:flex; justify-content:center; align-items:center; gap:8px; padding:12px; border-radius:16px; font-weight:700; }
+.card { background:#fff; border:1px solid #e5e9f0; border-left-width:5px; border-radius:18px; padding:16px; box-shadow:0 2px 8px rgb(15 23 42/.06); }
+input, select, textarea { font-size:16px; }
+.card select, .card input, .card textarea { border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; background:#f8fafc; }

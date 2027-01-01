@@ -1,0 +1,6 @@
+{
+  "name": "Blood Donation Network",
+  "description": "Full-stack mobile-first blood donation platform for Bangladesh. Developed by Ibrahim Khan Saleh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
